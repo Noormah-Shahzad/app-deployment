@@ -98,13 +98,11 @@ document.getElementById("total").innerText=orders.length;
 document.getElementById("completed").innerText=orders.filter(o=>o.status==="Completed").length;
 document.getElementById("revenue").innerText="Rs. "+orders.filter(o=>o.status==="Completed").reduce((s,o)=>s+Number(o.total||0),0);
 }
-
 function removeItem(i){
 menu.splice(i,1);
 save();
 render();
 }
-
 function updateOrder(id,status){
 orders=orders.map(o=>o.id===id?{...o,status}:o);
 save();
