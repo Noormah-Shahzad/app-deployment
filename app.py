@@ -14,9 +14,12 @@ choice = st.sidebar.selectbox(
     ["Customer", "Owner"]
 )
 
-file = "blum-customer.html" if choice == "Customer" else "blum-owner.html"
+if choice == "Customer":
+    file = "blum-customer.html"
+else:
+    file = "blum-owner.html"
 
 with open(file, encoding="utf-8") as f:
     html = f.read()
 
-components.html(html, height=900, scrolling=True)
+components.html(html, height=1000, scrolling=True)
